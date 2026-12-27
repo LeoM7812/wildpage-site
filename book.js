@@ -77,6 +77,8 @@ const PAGES = [
     r: () => ["", SHORES.slice(2).map(shore).join("")] },
   { id: "download", title: () => t(UI.download),
     l: () => ["", `<h2>${t(UI.download)}</h2><p>${t(["Choose Cael, Néria, Íria or Siro, and take their book to the island.", "Escolhe Cael, Néria, Íria ou Siro, e leva o seu livro para a ilha."])}</p>
+      <p><a class="open" href="play/">${t(["Play in the browser", "Jogar no browser"])}</a></p>
+      <p class="hint">${t(["On a computer, with Chrome or Edge. The first time it brings 185 MB, and the light is simpler than in the game you download.", "Num computador, com o Chrome ou o Edge. Da primeira vez traz 185 MB, e a luz é mais simples do que no jogo que se descarrega."])}</p>
       <p><a class="open" href="${GAME}Wildpage-windows.zip">${system("windows")}Windows · 215 MB</a> <a class="open" href="${GAME}Wildpage-mac.zip">${system("apple")}Mac · 237 MB</a> <a class="open" href="${GAME}Wildpage.apk">${system("android")}Android · 391 MB</a></p>
       <p class="soon">${t(["Not ready yet:", "Ainda por fazer:"])} <span>${system("apple")}iPhone</span></p>
       <p class="hint">${t(["The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>

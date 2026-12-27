@@ -1,0 +1,31 @@
+# Puts the website online, with the game for the browser in play/. The game is too big for git: it comes from the release.
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 -o /tmp/web.zip "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Wildpage-web.zip"
+          mkdir site
+          cp -r index.html style.css book.js lore.js icon.svg img site/
+          unzip -q /tmp/web.zip -d site/play
+          test -s site/play/index.pck.gz
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
