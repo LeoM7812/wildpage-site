@@ -20,8 +20,9 @@ const SHORES = [
   ["briar", "briarloom_hollow", ["A village between the roots of giant trees. The orchard has started to keep people.", "Uma aldeia entre as raízes de árvores gigantes. O pomar começou a guardar pessoas."]],
 ];
 
-let pt = 1;
-try { pt = Number(localStorage.getItem("pt") ?? (navigator.language.startsWith("pt") ? 1 : 0)); } catch { /* No storage: the choice lasts while the page is open. */ }
+// English unless the reader has chosen Portuguese.
+let pt = 0;
+try { pt = Number(localStorage.getItem("pt") ?? 0); } catch { /* No storage: the choice lasts while the page is open. */ }
 const t = pair => pair[pt];
 const words = html => html.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const picture = (id, alt, how = "") => `<img src="img/${id}.jpg" alt="${words(alt)}" ${how}>`;

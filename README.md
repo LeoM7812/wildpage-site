@@ -1,12 +1,11 @@
 <p align="center"><img src="icon.svg" width="140" alt="Wildpage"></p>
 
-# Wildpage: o site
+# Wildpage: the website
 
-O site do jogo é um livro que se folheia, com a história das 32 personagens, em português e em inglês. O design é do Codex; o livro de folhear foi ideia do Leonardo.
+**[Open the journal](https://leom7812.github.io/wildpage-site/)**
 
-- **Ver:** abre o `index.html` no browser. Não é preciso instalar nada.
-- **Textos das personagens:** `lore.js`. Cada texto é `[inglês, português]`.
-- **As folhas e a maneira de as virar:** `book.js`. **O aspeto:** `style.css`.
-- **Imagens:** `img/`, tiradas do repositório do jogo. Os habitantes da ilha são fotografias dos modelos do jogo.
+The website of the game Wildpage is a book to leaf through, with the stories of 32 characters, in English and Portuguese.
 
-**Não contar no site:** a falsa Odile, o que fez Silas, onde está Edrin, a última frase, os finais, a rua da Liora, a ligação entre Varek e Azrath e as soluções dos pactos.
+- **Run it:** open `index.html` in a browser. There is nothing to install.
+- **Character texts:** `lore.js`. Each text is `[English, Portuguese]`.
+- **The pages and how they turn:** `book.js`. **The look:** `style.css`. **Pictures:** `img/`.
