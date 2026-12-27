@@ -64,7 +64,7 @@ cite { display: block; font: 14px var(--ui); color: var(--soft); margin-top: 4px
 .strip { display: block; width: 100%; height: 118px; object-fit: cover; object-position: left; margin: 18px 0; border-radius: 6px; }
 
 /* A picture glued to the page */
-.glued { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border: 8px solid #fff; box-shadow: 0 3px 12px #3b345055; transform: rotate(-.7deg); }
+.glued { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border: 8px solid #fff; box-shadow: 0 3px 12px #3b345055; }
 .page.art { overflow: hidden; }
 
 /* Cover */
@@ -79,6 +79,10 @@ cite { display: block; font: 14px var(--ui); color: var(--soft); margin-top: 4px
 .open.plain { background: none; color: var(--paper); border: 1px solid var(--bright); }
 .open.plain:hover { background: #ffffff22; }
 .page.l .open { margin-bottom: 4px; }
+.system { width: 22px; height: 22px; margin-right: 10px; fill: currentColor; flex: none; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font: 15px var(--ui); color: var(--soft); margin: 14px 0 0 !important; }
+.soon span { display: inline-flex; align-items: center; }
+.soon .system { width: 18px; height: 18px; margin-right: 6px; }
 .page p + h3 { margin-top: 18px; }
 
 /* Contents, faces and shores */

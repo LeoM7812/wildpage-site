@@ -8,6 +8,12 @@ const UI = {
 };
 // The newest release of this repository.
 const GAME = "https://github.com/LeoM7812/wildpage-site/releases/latest/download/";
+const SYSTEMS = {
+  windows: "M1 3.6 10.6 2.3V11.4H1zM11.8 2.1 23 .6V11.4H11.8zM1 12.6h9.6v9.1L1 20.4zM11.8 12.6H23v10.8l-11.2-1.5z",
+  android: "M1 18a11 11 0 0 1 5.3-9.2L4.4 5.5a.6.6 0 0 1 1-.6l2 3.3a11.4 11.4 0 0 1 9.2 0l2-3.3a.6.6 0 0 1 1 .6l-1.9 3.3A11 11 0 0 1 23 18zM7 15.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zM17 15.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z",
+  apple: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+};
+const system = id => `<svg class="system" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${SYSTEMS[id]}"/></svg>`;
 const STORY = [
   ["On this island, some words change reality when they are written on paper made from its own trees. One sentence held up a bridge in the storms. Another told the water how far it could rise.", "Nesta ilha, há palavras que mudam a realidade quando são escritas em papel feito das suas árvores. Uma frase segurava uma ponte durante as tempestades. Outra dizia à água até onde podia subir."],
   ["So that the words would not contradict each other, they were bound into a single grimoire. Beside it lay a journal, which said who had asked for each change, and why.", "Para que as palavras não se contradissessem, juntaram-nas num só grimório. Ao lado ficava um diário, que dizia quem tinha pedido cada mudança, e porquê."],
@@ -71,7 +77,8 @@ const PAGES = [
     r: () => ["", SHORES.slice(2).map(shore).join("")] },
   { id: "download", title: () => t(UI.download),
     l: () => ["", `<h2>${t(UI.download)}</h2><p>${t(["Choose Cael, Néria, Íria or Siro, and take their book to the island.", "Escolhe Cael, Néria, Íria ou Siro, e leva o seu livro para a ilha."])}</p>
-      <p><a class="open" href="${GAME}Wildpage-windows.zip">Windows · 215 MB</a> <a class="open" href="${GAME}Wildpage.apk">Android · 391 MB</a></p>
+      <p><a class="open" href="${GAME}Wildpage-windows.zip">${system("windows")}Windows · 215 MB</a> <a class="open" href="${GAME}Wildpage.apk">${system("android")}Android · 391 MB</a></p>
+      <p class="soon">${t(["Not ready yet:", "Ainda por fazer:"])} <span>${system("apple")}Mac</span> <span>${system("apple")}iPhone</span></p>
       <h3>Windows</h3><p>${t(["Take the Wildpage folder out of the zip file and open Wildpage.exe. Windows may say that it does not know the game, because it is not signed. To go on, choose “More info” and then “Run anyway”.", "Tira a pasta Wildpage do ficheiro zip e abre o Wildpage.exe. O Windows pode dizer que não conhece o jogo, porque não está assinado. Para continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</p>
       <h3>Android</h3><p>${t(["Open the file on your phone and let the browser install it. Android will ask you first. The phone needs a 64-bit processor and Vulkan. This version has not been tried on a real phone yet.", "Abre o ficheiro no telemóvel e deixa o browser instalá-lo. O Android pergunta primeiro. O telemóvel precisa de um processador de 64 bits e de Vulkan. Esta versão ainda não foi experimentada num telemóvel verdadeiro."])}</p>
       <p class="hint">${t(["The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>`],
