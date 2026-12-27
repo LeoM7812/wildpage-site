@@ -1,0 +1,231 @@
+const UI = {
+  story: ["The night of the storm", "A noite da tempestade"],
+  who: ["Who is who", "Quem é quem"],
+  contents: ["Contents", "Índice"],
+  island: ["The four shores", "As quatro margens"],
+  end: ["The next page", "A próxima página"],
+  cover: ["Cover", "Capa"],
+};
+const STORY = [
+  ["On this island, some words change reality when they are written on paper made from its own trees. One sentence held up a bridge in the storms. Another told the water how far it could rise.", "Nesta ilha, há palavras que mudam a realidade quando são escritas em papel feito das suas árvores. Uma frase segurava uma ponte durante as tempestades. Outra dizia à água até onde podia subir."],
+  ["So that the words would not contradict each other, they were bound into a single grimoire. Beside it lay a journal, which said who had asked for each change, and why.", "Para que as palavras não se contradissessem, juntaram-nas num só grimório. Ao lado ficava um diário, que dizia quem tinha pedido cada mudança, e porquê."],
+  ["Then somebody added one sentence too many. The rivers stopped. The fire hung still in the air. A gust went through the workshop, tore the journal and scattered the pages over the island.", "Depois, alguém acrescentou uma frase a mais. Os rios pararam. O fogo ficou suspenso no ar. Uma rajada atravessou a oficina, rasgou o diário e espalhou as páginas pela ilha."],
+  ["Some pages hid in machines, others in creatures. Four of them chose people who could write magic again. Six months have passed.", "Umas páginas esconderam-se em máquinas, outras em criaturas. Quatro escolheram pessoas capazes de voltar a escrever magia. Passaram seis meses."],
+];
+const QUESTION = ["Who wrote the last sentence?", "Quem escreveu a última frase?"];
+const SHORES = [
+  ["ember", "ember_reach", ["A coast of black sand, where people live inside old furnaces. The fire moves against the wind.", "Uma costa de areia negra, onde se vive dentro de antigos fornos. O fogo anda contra o vento."]],
+  ["quay", "tidewrack_quay", ["A town on stilts, with a library sinking in the water. The flood gates obey the dead.", "Uma povoação sobre estacas, com uma biblioteca a afundar-se na água. As comportas obedecem aos mortos."]],
+  ["bells", "bellwake_heights", ["Mills, ribbons and towers on a slope of white stone. The bells have started to lie.", "Moinhos, fitas e torres numa encosta de pedra branca. Os sinos começaram a mentir."]],
+  ["briar", "briarloom_hollow", ["A village between the roots of giant trees. The orchard has started to keep people.", "Uma aldeia entre as raízes de árvores gigantes. O pomar começou a guardar pessoas."]],
+];
+
+let pt = 1;
+try { pt = Number(localStorage.getItem("pt") ?? (navigator.language.startsWith("pt") ? 1 : 0)); } catch { /* No storage: the choice lasts while the page is open. */ }
+const t = pair => pair[pt];
+const words = html => html.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const picture = (id, alt, how = "") => `<img src="img/${id}.jpg" alt="${words(alt)}" ${how}>`;
+
+const face = who => `<a href="#${who.id}" style="--tint:${who.tint}">${picture(who.veiled ? who.id : "face_" + who.id, "")}${who.name}</a>`;
+const faces = (group, small = "") => `<h3>${t(GROUPS[group])}</h3><div class="faces ${small}">${LORE.filter(who => who.group === group).map(face).join("")}</div>`;
+
+const shore = ([id, map, text]) => `<section class="shore"><h3>${t(REGIONS[id])}</h3>${picture(map, "")}<p>${t(text)}</p>
+  <p>${LORE.filter(who => who.home === id && who.group !== "forces").map(who => `<a href="#${who.id}">${who.name}</a>`).join(", ")}</p></section>`;
+
+const chapter = (id, title) => `<li><a href="#${id}" data-page="${PAGES.findIndex(page => page.id === id)}"><span>${title}</span></a></li>`;
+const first = group => LORE.find(who => who.group === group).id;
+
+// Each opening of the book: what is on the left and on the right. The cover has no left.
+const PAGES = [
+  { id: "cover", title: () => t(UI.cover), r: () => ["cover", `<div><h1>Wildpage</h1><p class="sub">${t(["The Torn Journal", "O Diário Rasgado"])}</p>
+    <p>${t(["On this island, words shape reality.<br>One night, the journal tore apart. And magic lost its way.", "Nesta ilha, as palavras mudam a realidade.<br>Uma noite, o diário rasgou-se. E a magia perdeu o rumo."])}</p>
+    <a class="open" href="#contents">${t(["Open the journal", "Abrir o diário"])}</a></div>`] },
+  { id: "contents", title: () => t(UI.contents),
+    l: () => ["", `<h2>${t(UI.contents)}</h2><ol class="contents">${chapter("story", t(UI.story))}${chapter("who", t(UI.who))}
+      ${Object.keys(GROUPS).map(group => chapter(first(group), t(GROUPS[group]))).join("")}${chapter("island", t(UI.island))}${chapter("end", t(UI.end))}</ol>`],
+    r: () => ["", `<h3>${t(["Four people can write magic again", "Quatro pessoas voltaram a escrever magia"])}</h3><div class="faces four">${LORE.slice(0, 4).map(face).join("")}</div>
+      <p class="hint">${t(["Turn the pages with your finger, with the edge of the page, or with the arrow keys.", "Vira as folhas com o dedo, pela ponta da folha ou com as setas do teclado."])}</p>`] },
+  { id: "story", title: () => t(UI.story),
+    l: () => ["", `<h2>${t(UI.story)}</h2><p>${t(STORY[0])}</p>${picture("first_crossing", "", 'class="strip"')}<p>${t(STORY[1])}</p>`],
+    r: () => ["", `<p>${t(STORY[2])}</p>${picture("letters_in_the_wind", "", 'class="strip"')}<p>${t(STORY[3])}</p><p><br></p><blockquote>${t(QUESTION)}</blockquote>`] },
+  { id: "who", title: () => t(UI.who),
+    l: () => ["", `<h2>${t(UI.who)}</h2>${faces("mages")}`],
+    r: () => ["", faces("people", "small") + faces("between", "small") + faces("forces", "small")] },
+  ...LORE.map(who => ({ id: who.id, title: () => who.name, tint: who.tint, group: who.group,
+    l: () => ["art", picture(who.id, who.veiled ? "" : who.name, 'class="glued"')],
+    r: () => ["", `<h2>${who.name}</h2><p class="kind">${t(who.kind)}${who.home ? ` · <a href="#${who.home === "court" ? "story" : "island"}">${t(REGIONS[who.home])}</a>` : ""}</p>
+      ${who.quote ? `<blockquote>${t(["“", "“"])}${words(t(who.quote))}”${who.by ? `<cite>${who.by}</cite>` : ""}</blockquote>` : ""}
+      ${t(who.text).split("\n").map(line => `<p>${words(line)}</p>`).join("")}
+      ${who.spells ? `<ul class="spells">${who.spells.map(spell => `<li>${t(spell)}</li>`).join("")}</ul>` : ""}`] })),
+  { id: "island", title: () => t(UI.island),
+    l: () => ["", `<h2>${t(UI.island)}</h2>${SHORES.slice(0, 2).map(shore).join("")}`],
+    r: () => ["", SHORES.slice(2).map(shore).join("")] },
+  { id: "end", title: () => t(UI.end),
+    l: () => ["last", ""],
+    r: () => ["last", `<p>${t(["The next page has yet to be written.", "A próxima página ainda está por escrever."])}</p><p>${t(["Wildpage is still being made.", "O Wildpage ainda está a ser feito."])}</p>
+      <p><a href="#cover">${t(["Close the book", "Fechar o livro"])}</a></p>`] },
+];
+
+const book = document.getElementById("book");
+const narrow = matchMedia("(max-width: 820px)");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let at = 0;
+let turning = null;
+
+const make = (kind, html = "") => Object.assign(document.createElement("div"), { className: kind, innerHTML: html });
+
+function side(i, which) {
+  if (!PAGES[i][which]) return null;
+  const [kind, html] = PAGES[i][which]();
+  const page = make(`page ${which} ${kind}`, html);
+  if (PAGES[i].tint) page.style.setProperty("--tint", PAGES[i].tint);
+  return page;
+}
+
+// Everything on one leaf, for a phone.
+function sheet(i) {
+  const whole = make("sheet");
+  whole.append(...["l", "r"].map(which => side(i, which)).filter(page => page && page.innerHTML));
+  return whole;
+}
+
+function half(kind, page) {
+  const place = make("half " + kind);
+  if (page) place.append(page);
+  return place;
+}
+
+const lay = (left, right) => narrow.matches ? [half("whole", sheet(right))] : [half("l", side(left, "l")), half("r", side(right, "r"))];
+
+function show(i) {
+  at = i;
+  book.replaceChildren(...lay(i, i));
+  book.classList.toggle("closed", i === 0);
+  const name = PAGES[i].title();
+  document.documentElement.lang = pt ? "pt-PT" : "en";
+  document.title = i ? `${name} · Wildpage` : "Wildpage";
+  document.getElementById("where").textContent = name;
+  for (const [id, to, arrow] of [["before", i - 1, "‹\u00a0"], ["after", i + 1, "\u00a0›"]]) {
+    const link = document.getElementById(id);
+    if (PAGES[to]) {
+      link.href = "#" + PAGES[to].id;
+      link.textContent = id === "before" ? arrow + PAGES[to].title() : PAGES[to].title() + arrow;
+    } else link.removeAttribute("href");
+  }
+  document.getElementById("menu").textContent = t(UI.contents);
+  document.getElementById("menu").style.visibility = i < 2 ? "hidden" : "";
+  const language = document.getElementById("language");
+  language.textContent = pt ? "English" : "Português";
+  language.lang = pt ? "en" : "pt-PT";
+  const here = PAGES[i].group ?? PAGES[i].id;
+  document.getElementById("tabs").innerHTML = [["story", "story", UI.story], ...Object.entries(GROUPS).map(([group, name]) => [group, first(group), name]), ["island", "island", UI.island]]
+    .map(([key, id, name]) => `<a href="#${id}" ${key === here ? 'aria-current="true"' : ""}>${t(name)}</a>`).join("");
+}
+
+// Lifts the leaf between this opening and another. set(0) is where it starts and set(1) where it lands.
+function lift(to) {
+  const from = at;
+  const on = to > from;
+  const leaf = make("leaf");
+  leaf.setAttribute("aria-hidden", "true");
+  if (narrow.matches) leaf.append(sheet(on ? from : to));
+  else leaf.append(side(Math.min(from, to), "r"), side(Math.max(from, to), "l"));
+  book.replaceChildren(...lay(Math.min(from, to), Math.max(from, to)), leaf);
+  // On a phone only one of the two is seen under the leaf.
+  if (narrow.matches) book.firstChild.replaceChildren(sheet(on ? to : from));
+  book.classList.toggle("closed", to === 0);
+  let done = 0;
+  const set = amount => {
+    done = Math.max(0, Math.min(1, amount));
+    leaf.style.transform = `rotateY(${-180 * (on ? done : 1 - done)}deg)`;
+  };
+  set(0);
+  return { to, set, get done() { return done; } };
+}
+
+function land(turn, there) {
+  const start = turn.done;
+  const long = 750 * Math.abs((there ? 1 : 0) - start);
+  const began = performance.now();
+  const from = at;
+  turning = { finish() { cancelAnimationFrame(this.frame); turning = null; show(there ? turn.to : from); } };
+  const step = now => {
+    const part = long ? Math.min(1, Math.max(0, (now - began) / long)) : 1;
+    const eased = part < .5 ? 2 * part * part : 1 - 2 * (1 - part) ** 2;
+    turn.set(start + ((there ? 1 : 0) - start) * eased);
+    if (part < 1) turning.frame = requestAnimationFrame(step);
+    else turning.finish();
+  };
+  turning.frame = requestAnimationFrame(step);
+}
+
+function go(to) {
+  turning?.finish();
+  if (to === at) return;
+  const inside = book.contains(document.activeElement);
+  if (still.matches) show(to);
+  else land(lift(to), true);
+  // The link that was pressed is gone with its page.
+  if (inside) book.focus({ preventScroll: true });
+}
+
+const wanted = () => Math.max(0, PAGES.findIndex(page => page.id === location.hash.slice(1)));
+addEventListener("hashchange", () => go(wanted()));
+const step = by => { if (PAGES[wanted() + by]) location.hash = PAGES[wanted() + by].id; };
+
+addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowRight") step(1);
+  else if (event.key === "ArrowLeft") step(-1);
+  else if (event.key === "Escape" && at > 1) location.hash = "contents";
+});
+
+// Turning by hand: a finger anywhere, the mouse from the outer edge so that words can still be selected.
+let drag = null;
+book.addEventListener("pointerdown", event => {
+  if (turning || drag || still.matches || event.button) return;
+  const box = book.getBoundingClientRect();
+  const across = (event.clientX - box.left) / box.width;
+  if (event.pointerType === "mouse" && across > .1 && across < .9) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, wide: box.width * (narrow.matches ? 1 : .8), turn: null };
+});
+addEventListener("pointermove", event => {
+  if (event.pointerId !== drag?.id) return;
+  const x = event.clientX - drag.x;
+  if (!drag.turn) {
+    if (Math.abs(x) < 10) return;
+    const to = at + (x < 0 ? 1 : -1);
+    if (Math.abs(event.clientY - drag.y) > Math.abs(x) || !PAGES[to]) { drag = null; return; }
+    drag.on = x < 0 ? -1 : 1;
+    drag.turn = lift(to);
+    book.setPointerCapture(event.pointerId);
+    getSelection().removeAllRanges();
+  }
+  drag.turn.set(x * drag.on / drag.wide);
+});
+function release(event) {
+  if (event.pointerId !== drag?.id) return;
+  const { turn } = drag;
+  drag = null;
+  if (!turn) return;
+  const there = event.type === "pointerup" && turn.done > .18;
+  land(turn, there);
+  if (there) history.pushState(null, "", "#" + PAGES[turn.to].id);
+  // The click that ends a drag must not open a link.
+  const stop = click => { click.preventDefault(); click.stopPropagation(); };
+  addEventListener("click", stop, { capture: true, once: true });
+  setTimeout(() => removeEventListener("click", stop, true));
+}
+addEventListener("pointerup", release);
+addEventListener("pointercancel", release);
+addEventListener("popstate", () => { if (wanted() !== at) go(wanted()); });
+book.addEventListener("dragstart", event => event.preventDefault());
+
+document.getElementById("language").addEventListener("click", () => {
+  turning?.finish();
+  pt = 1 - pt;
+  try { localStorage.setItem("pt", pt); } catch { /* Same as above. */ }
+  show(at);
+});
+narrow.addEventListener("change", () => { turning?.finish(); show(at); });
+show(wanted());
