@@ -42,7 +42,13 @@ const first = group => LORE.find(who => who.group === group).id;
 const PAGES = [
   { id: "cover", title: () => t(UI.cover), r: () => ["cover", `<div><h1>Wildpage</h1><p class="sub">${t(["The Torn Journal", "O Diário Rasgado"])}</p>
     <p>${t(["On this island, words shape reality.<br>One night, the journal tore apart. And magic lost its way.", "Nesta ilha, as palavras mudam a realidade.<br>Uma noite, o diário rasgou-se. E a magia perdeu o rumo."])}</p>
-    <a class="open" href="#contents">${t(["Open the journal", "Abrir o diário"])}</a> <a class="open plain" href="#download">${t(UI.download)}</a></div>`] },
+    <a class="open" href="#download">${t(UI.download)} ↗</a> <a class="open plain" href="#contents">${t(["Open the journal", "Abrir o diário"])}</a>
+    <nav class="starters" aria-label="${t(["Meet the mages", "Conhece os magos"])}">
+      ${["cael", "neria", "siro", "iria"].map(id => {
+        const mage = LORE.find(person => person.id === id);
+        return `<a href="#${id}"><img src="img/face_${id}.jpg" alt="">${mage.name}</a>`;
+      }).join("")}
+    </nav></div>`] },
   { id: "contents", title: () => t(UI.contents),
     l: () => ["", `<h2>${t(UI.contents)}</h2><ol class="contents">${chapter("story", t(UI.story))}${chapter("who", t(UI.who))}
       ${Object.keys(GROUPS).map(group => chapter(first(group), t(GROUPS[group]))).join("")}${chapter("island", t(UI.island))}${chapter("download", t(UI.download))}</ol>`],
@@ -104,9 +110,15 @@ function half(kind, page) {
 
 const lay = (left, right) => narrow.matches ? [half("whole", sheet(right))] : [half("l", side(left, "l")), half("r", side(right, "r"))];
 
+function appear() {
+  if (!still.matches) book.animate({ opacity: [0, 1] }, 350);
+}
+
 function show(i) {
   at = i;
   book.replaceChildren(...lay(i, i));
+  // The cover fills the screen, so it comes in softly after the book has closed.
+  if (i === 0 && !book.classList.contains("closed")) appear();
   book.classList.toggle("closed", i === 0);
   const name = PAGES[i].title();
   document.documentElement.lang = pt ? "pt-PT" : "en";
@@ -142,7 +154,9 @@ function lift(to) {
   book.replaceChildren(...lay(Math.min(from, to), Math.max(from, to)), leaf);
   // On a phone only one of the two is seen under the leaf.
   if (narrow.matches) book.firstChild.replaceChildren(sheet(on ? to : from));
-  book.classList.toggle("closed", to === 0);
+  // A turning leaf has the size of the book, also when it is the cover.
+  if (from === 0) appear();
+  book.classList.remove("closed");
   let done = 0;
   const set = amount => {
     done = Math.max(0, Math.min(1, amount));
@@ -227,7 +241,6 @@ function release(event) {
 }
 addEventListener("pointerup", release);
 addEventListener("pointercancel", release);
-addEventListener("popstate", () => { if (wanted() !== at) go(wanted()); });
 book.addEventListener("dragstart", event => event.preventDefault());
 
 document.getElementById("language").addEventListener("click", () => {
