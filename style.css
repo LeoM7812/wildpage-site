@@ -18,12 +18,14 @@ a { color: inherit; }
 .page :focus-visible { outline-color: var(--gold); }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 24px; font-family: var(--ui); font-size: 15px; color: var(--paper); }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 24px; font-family: var(--ui); font-size: 15px; color: var(--paper); white-space: nowrap; }
 header a, footer a, #language { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; text-decoration: none; }
 .brand { font: 24px var(--story); padding-left: 0 !important; }
 .brand::first-letter { color: var(--bright); }
 #language { font: inherit; color: inherit; background: none; border: 1px solid #ffffff55; border-radius: 22px; cursor: pointer; }
-#tabs { display: flex; gap: 4px; }
+#tabs { display: flex; gap: 4px; margin-right: auto; }
+#play { margin-left: auto; background: var(--bright); color: var(--ink); border-radius: 22px; padding: 0 18px; font-weight: 600; white-space: nowrap; }
+#play:hover { background: #fff; }
 #tabs a { border-bottom: 3px solid transparent; opacity: .8; }
 #tabs a:hover, #tabs a[aria-current] { opacity: 1; border-color: var(--bright); }
 footer { justify-content: center; }
@@ -71,8 +73,13 @@ cite { display: block; font: 14px var(--ui); color: var(--soft); margin-top: 4px
 .cover h1 { font-size: 68px; }
 .cover h1::first-letter { color: var(--bright); }
 .cover .sub { font-style: italic; font-size: 22px; color: var(--bright); margin-bottom: 12px; }
-.open { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 18px; background: var(--bright); color: var(--ink); border-radius: 24px; font: 600 17px var(--ui); text-decoration: none; }
+.open { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin: 18px 8px 0 0; background: var(--bright); color: var(--ink); border-radius: 24px; font: 600 17px var(--ui); text-decoration: none; }
 .open:hover { background: #fff; }
+.page.l .open { border: 1px solid var(--gold); }
+.open.plain { background: none; color: var(--paper); border: 1px solid var(--bright); }
+.open.plain:hover { background: #ffffff22; }
+.steps { padding-left: 1.3em; margin: 22px 0; }
+.steps li + li { margin-top: .5em; }
 
 /* Contents, faces and shores */
 .contents { list-style: none; padding: 0; margin-top: 20px; }
@@ -111,11 +118,11 @@ h3 { font-weight: normal; font-size: 21px; color: var(--gold); }
   .shore + .shore { margin-top: 14px; }
   .shore img { height: 100px; }
 }
-@media (max-width: 1100px) { #tabs { display: none; } }
+@media (max-width: 1340px) { #tabs { display: none; } }
 @media (max-width: 820px) {
   header { padding: 4px 16px; }
   footer { padding: 4px 8px; justify-content: space-between; }
-  footer .turn { min-width: 0; flex: 1; font-size: 14px; line-height: 1.2; }
+  footer .turn { min-width: 0; flex: 1; font-size: 14px; line-height: 1.2; white-space: normal; }
   #before { justify-content: flex-start; } #after { justify-content: flex-end; }
   #book { width: calc(100vw - 24px); height: 100%; }
   #book.closed { transform: none; }

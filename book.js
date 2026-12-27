@@ -3,9 +3,12 @@ const UI = {
   who: ["Who is who", "Quem é quem"],
   contents: ["Contents", "Índice"],
   island: ["The four shores", "As quatro margens"],
-  end: ["The next page", "A próxima página"],
+  download: ["Play the game", "Jogar"],
+  get: ["Download for Windows", "Descarregar para Windows"],
   cover: ["Cover", "Capa"],
 };
+// The newest release of this repository.
+const GAME = "https://github.com/LeoM7812/wildpage-site/releases/latest/download/Wildpage-windows.zip";
 const STORY = [
   ["On this island, some words change reality when they are written on paper made from its own trees. One sentence held up a bridge in the storms. Another told the water how far it could rise.", "Nesta ilha, há palavras que mudam a realidade quando são escritas em papel feito das suas árvores. Uma frase segurava uma ponte durante as tempestades. Outra dizia à água até onde podia subir."],
   ["So that the words would not contradict each other, they were bound into a single grimoire. Beside it lay a journal, which said who had asked for each change, and why.", "Para que as palavras não se contradissessem, juntaram-nas num só grimório. Ao lado ficava um diário, que dizia quem tinha pedido cada mudança, e porquê."],
@@ -40,10 +43,10 @@ const first = group => LORE.find(who => who.group === group).id;
 const PAGES = [
   { id: "cover", title: () => t(UI.cover), r: () => ["cover", `<div><h1>Wildpage</h1><p class="sub">${t(["The Torn Journal", "O Diário Rasgado"])}</p>
     <p>${t(["On this island, words shape reality.<br>One night, the journal tore apart. And magic lost its way.", "Nesta ilha, as palavras mudam a realidade.<br>Uma noite, o diário rasgou-se. E a magia perdeu o rumo."])}</p>
-    <a class="open" href="#contents">${t(["Open the journal", "Abrir o diário"])}</a></div>`] },
+    <a class="open" href="#contents">${t(["Open the journal", "Abrir o diário"])}</a> <a class="open plain" href="#download">${t(UI.download)}</a></div>`] },
   { id: "contents", title: () => t(UI.contents),
     l: () => ["", `<h2>${t(UI.contents)}</h2><ol class="contents">${chapter("story", t(UI.story))}${chapter("who", t(UI.who))}
-      ${Object.keys(GROUPS).map(group => chapter(first(group), t(GROUPS[group]))).join("")}${chapter("island", t(UI.island))}${chapter("end", t(UI.end))}</ol>`],
+      ${Object.keys(GROUPS).map(group => chapter(first(group), t(GROUPS[group]))).join("")}${chapter("island", t(UI.island))}${chapter("download", t(UI.download))}</ol>`],
     r: () => ["", `<h3>${t(["Four people can write magic again", "Quatro pessoas voltaram a escrever magia"])}</h3><div class="faces four">${LORE.slice(0, 4).map(face).join("")}</div>
       <p class="hint">${t(["Turn the pages with your finger, with the edge of the page, or with the arrow keys.", "Vira as folhas com o dedo, pela ponta da folha ou com as setas do teclado."])}</p>`] },
   { id: "story", title: () => t(UI.story),
@@ -61,8 +64,13 @@ const PAGES = [
   { id: "island", title: () => t(UI.island),
     l: () => ["", `<h2>${t(UI.island)}</h2>${SHORES.slice(0, 2).map(shore).join("")}`],
     r: () => ["", SHORES.slice(2).map(shore).join("")] },
-  { id: "end", title: () => t(UI.end),
-    l: () => ["last", ""],
+  { id: "download", title: () => t(UI.download),
+    l: () => ["", `<h2>${t(UI.download)}</h2><p>${t(["Choose Cael, Néria, Íria or Siro, and take their book to the island.", "Escolhe Cael, Néria, Íria ou Siro, e leva o seu livro para a ilha."])}</p>
+      <p><a class="open" href="${GAME}">${t(UI.get)}</a></p>
+      <ol class="steps"><li>${t(["Open the zip file and take the Wildpage folder out of it.", "Abre o ficheiro zip e tira de lá a pasta Wildpage."])}</li>
+      <li>${t(["Open Wildpage.exe. There is nothing to install.", "Abre o Wildpage.exe. Não é preciso instalar nada."])}</li>
+      <li>${t(["Windows may say that it does not know the game, because it is not signed. If you want to go on, choose “More info” and then “Run anyway”.", "O Windows pode dizer que não conhece o jogo, porque não está assinado. Se quiseres continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</li></ol>
+      <p class="hint">${t(["For a 64-bit Windows PC. The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "Para um PC com Windows de 64 bits. O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>`],
     r: () => ["last", `<p>${t(["The next page has yet to be written.", "A próxima página ainda está por escrever."])}</p><p>${t(["Wildpage is still being made.", "O Wildpage ainda está a ser feito."])}</p>
       <p><a href="#cover">${t(["Close the book", "Fechar o livro"])}</a></p>`] },
 ];
@@ -113,6 +121,8 @@ function show(i) {
       link.textContent = id === "before" ? arrow + PAGES[to].title() : PAGES[to].title() + arrow;
     } else link.removeAttribute("href");
   }
+  const play = document.getElementById("play");
+  play.textContent = t(UI.download);
   document.getElementById("menu").textContent = t(UI.contents);
   document.getElementById("menu").style.visibility = i < 2 ? "hidden" : "";
   const language = document.getElementById("language");
