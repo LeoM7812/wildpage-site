@@ -4,11 +4,10 @@ const UI = {
   contents: ["Contents", "Índice"],
   island: ["The four shores", "As quatro margens"],
   download: ["Play the game", "Jogar"],
-  get: ["Download for Windows", "Descarregar para Windows"],
   cover: ["Cover", "Capa"],
 };
 // The newest release of this repository.
-const GAME = "https://github.com/LeoM7812/wildpage-site/releases/latest/download/Wildpage-windows.zip";
+const GAME = "https://github.com/LeoM7812/wildpage-site/releases/latest/download/";
 const STORY = [
   ["On this island, some words change reality when they are written on paper made from its own trees. One sentence held up a bridge in the storms. Another told the water how far it could rise.", "Nesta ilha, há palavras que mudam a realidade quando são escritas em papel feito das suas árvores. Uma frase segurava uma ponte durante as tempestades. Outra dizia à água até onde podia subir."],
   ["So that the words would not contradict each other, they were bound into a single grimoire. Beside it lay a journal, which said who had asked for each change, and why.", "Para que as palavras não se contradissessem, juntaram-nas num só grimório. Ao lado ficava um diário, que dizia quem tinha pedido cada mudança, e porquê."],
@@ -66,11 +65,10 @@ const PAGES = [
     r: () => ["", SHORES.slice(2).map(shore).join("")] },
   { id: "download", title: () => t(UI.download),
     l: () => ["", `<h2>${t(UI.download)}</h2><p>${t(["Choose Cael, Néria, Íria or Siro, and take their book to the island.", "Escolhe Cael, Néria, Íria ou Siro, e leva o seu livro para a ilha."])}</p>
-      <p><a class="open" href="${GAME}">${t(UI.get)}</a></p>
-      <ol class="steps"><li>${t(["Open the zip file and take the Wildpage folder out of it.", "Abre o ficheiro zip e tira de lá a pasta Wildpage."])}</li>
-      <li>${t(["Open Wildpage.exe. There is nothing to install.", "Abre o Wildpage.exe. Não é preciso instalar nada."])}</li>
-      <li>${t(["Windows may say that it does not know the game, because it is not signed. If you want to go on, choose “More info” and then “Run anyway”.", "O Windows pode dizer que não conhece o jogo, porque não está assinado. Se quiseres continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</li></ol>
-      <p class="hint">${t(["For a 64-bit Windows PC. The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "Para um PC com Windows de 64 bits. O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>`],
+      <p><a class="open" href="${GAME}Wildpage-windows.zip">Windows · 215 MB</a> <a class="open" href="${GAME}Wildpage.apk">Android · 391 MB</a></p>
+      <h3>Windows</h3><p>${t(["Take the Wildpage folder out of the zip file and open Wildpage.exe. Windows may say that it does not know the game, because it is not signed. To go on, choose “More info” and then “Run anyway”.", "Tira a pasta Wildpage do ficheiro zip e abre o Wildpage.exe. O Windows pode dizer que não conhece o jogo, porque não está assinado. Para continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</p>
+      <h3>Android</h3><p>${t(["Open the file on your phone and let the browser install it. Android will ask you first. The phone needs a 64-bit processor and Vulkan. This version has not been tried on a real phone yet.", "Abre o ficheiro no telemóvel e deixa o browser instalá-lo. O Android pergunta primeiro. O telemóvel precisa de um processador de 64 bits e de Vulkan. Esta versão ainda não foi experimentada num telemóvel verdadeiro."])}</p>
+      <p class="hint">${t(["The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>`],
     r: () => ["last", `<p>${t(["The next page has yet to be written.", "A próxima página ainda está por escrever."])}</p><p>${t(["Wildpage is still being made.", "O Wildpage ainda está a ser feito."])}</p>
       <p><a href="#cover">${t(["Close the book", "Fechar o livro"])}</a></p>`] },
 ];

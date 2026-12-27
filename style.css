@@ -78,8 +78,8 @@ cite { display: block; font: 14px var(--ui); color: var(--soft); margin-top: 4px
 .page.l .open { border: 1px solid var(--gold); }
 .open.plain { background: none; color: var(--paper); border: 1px solid var(--bright); }
 .open.plain:hover { background: #ffffff22; }
-.steps { padding-left: 1.3em; margin: 22px 0; }
-.steps li + li { margin-top: .5em; }
+.page.l .open { margin-bottom: 4px; }
+.page p + h3 { margin-top: 18px; }
 
 /* Contents, faces and shores */
 .contents { list-style: none; padding: 0; margin-top: 20px; }
