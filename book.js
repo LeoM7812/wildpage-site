@@ -6,6 +6,14 @@ const UI = {
   download: ["Play the game", "Jogar"],
   cover: ["Cover", "Capa"],
 };
+// The least a PC needs. Measured on a GTX 1650 Ti (130 frames a second or more at 1080p) and on an Intel UHD (17 to 45 at 720p).
+const NEEDS = [
+  [["System", "Sistema"], ["Windows 10 or 11, 64-bit", "Windows 10 ou 11, de 64 bits"]],
+  [["Processor", "Processador"], ["Intel or AMD with 4 cores", "Intel ou AMD com 4 núcleos"]],
+  [["Graphics", "Placa gráfica"], ["2 GB and DirectX 12, like a GTX 1050", "2 GB e DirectX 12, como a GTX 1050"]],
+  [["Memory", "Memória"], ["8 GB of RAM", "8 GB de RAM"]],
+  [["Disk", "Disco"], ["1 GB free", "1 GB livre"]],
+];
 // The newest release of this repository.
 const GAME = "https://github.com/LeoM7812/wildpage-site/releases/latest/download/";
 const SYSTEMS = {
@@ -81,12 +89,14 @@ const PAGES = [
       <p class="hint">${t(["On a computer, with Chrome or Edge. The first time it brings about 120 MB and keeps them in the browser. The light is simpler than in the game you download.", "Num computador, com o Chrome ou o Edge. Da primeira vez traz cerca de 120 MB, que ficam guardados no browser. A luz é mais simples do que no jogo que se descarrega."])}</p>
       <p><a class="open" href="${GAME}Wildpage-windows.zip">${system("windows")}Windows · 219 MB</a> <a class="open" href="${GAME}Wildpage-mac.zip">${system("apple")}Mac · 241 MB</a> <a class="open" href="${GAME}Wildpage.apk">${system("android")}Android · 395 MB</a></p>
       <p class="soon">${t(["Not ready yet:", "Ainda por fazer:"])} <span>${system("apple")}iPhone</span></p>
-      <p class="hint">${t(["The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>
+      <p class="hint">${t(["The game is free, in English and Portuguese. This is an early version, so you may find mistakes.", "O jogo é grátis, em português e em inglês. É uma versão inicial, por isso podes encontrar erros."])}</p>`],
+    r: () => ["", `<h3>${t(["What your PC needs at least", "O mínimo que o PC precisa"])}</h3>
+      <dl class="needs">${NEEDS.map(([part, least]) => `<dt>${t(part)}</dt><dd>${t(least)}</dd>`).join("")}</dl>
+      <p class="hint">${t(["On weaker graphics, like Intel UHD, the game opens but is not smooth.", "Em placas mais fracas, como a Intel UHD, o jogo abre mas não corre bem."])}</p>
+      <h3>Windows</h3><p>${t(["Take the Wildpage folder out of the zip file and open Wildpage.exe. Windows may say that it does not know the game, because it is not signed. To go on, choose “More info” and then “Run anyway”.", "Tira a pasta Wildpage do ficheiro zip e abre o Wildpage.exe. O Windows pode dizer que não conhece o jogo, porque não está assinado. Para continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</p>`] },
+  { id: "install", group: "download", title: () => "Mac, Android", l: () => ["", `<h2>Mac</h2><p>${t(["Open the zip file and move Wildpage to Applications. The Mac will stop it the first time, because it is not signed by Apple. Go to System Settings, Privacy & Security, and choose “Open Anyway”. It needs macOS 13 with an Apple chip, or macOS 11 with an Intel one. This version has not been tried on a real Mac yet.", "Abre o ficheiro zip e passa o Wildpage para as Aplicações. O Mac bloqueia-o na primeira vez, porque não está assinado pela Apple. Vai às Definições do Sistema, Privacidade e segurança, e escolhe “Abrir mesmo assim”. Precisa do macOS 13 com um chip Apple, ou do macOS 11 com um Intel. Esta versão ainda não foi experimentada num Mac verdadeiro."])}</p>`], r: () => ["", `<h2>Android</h2><p>${t(["Open the file on your phone and let the browser install it. Android will ask you first. The phone needs a 64-bit processor and Vulkan. This version has not been tried on a real phone yet.", "Abre o ficheiro no telemóvel e deixa o browser instalá-lo. O Android pergunta primeiro. O telemóvel precisa de um processador de 64 bits e de Vulkan. Esta versão ainda não foi experimentada num telemóvel verdadeiro."])}</p>
       <p class="unwritten">${t(["The next page has yet to be written.", "A próxima página ainda está por escrever."])}</p><p>${t(["Wildpage is still being made.", "O Wildpage ainda está a ser feito."])}</p>
-      <p><a href="#cover">${t(["Close the book", "Fechar o livro"])}</a></p>`],
-    r: () => ["", `<h3>Windows</h3><p>${t(["Take the Wildpage folder out of the zip file and open Wildpage.exe. Windows may say that it does not know the game, because it is not signed. To go on, choose “More info” and then “Run anyway”.", "Tira a pasta Wildpage do ficheiro zip e abre o Wildpage.exe. O Windows pode dizer que não conhece o jogo, porque não está assinado. Para continuar, escolhe “Mais informações” e depois “Executar mesmo assim”."])}</p>
-      <h3>Mac</h3><p>${t(["Open the zip file and move Wildpage to Applications. The Mac will stop it the first time, because it is not signed by Apple. Go to System Settings, Privacy & Security, and choose “Open Anyway”. It needs macOS 13 with an Apple chip, or macOS 11 with an Intel one. This version has not been tried on a real Mac yet.", "Abre o ficheiro zip e passa o Wildpage para as Aplicações. O Mac bloqueia-o na primeira vez, porque não está assinado pela Apple. Vai às Definições do Sistema, Privacidade e segurança, e escolhe “Abrir mesmo assim”. Precisa do macOS 13 com um chip Apple, ou do macOS 11 com um Intel. Esta versão ainda não foi experimentada num Mac verdadeiro."])}</p>
-      <h3>Android</h3><p>${t(["Open the file on your phone and let the browser install it. Android will ask you first. The phone needs a 64-bit processor and Vulkan. This version has not been tried on a real phone yet.", "Abre o ficheiro no telemóvel e deixa o browser instalá-lo. O Android pergunta primeiro. O telemóvel precisa de um processador de 64 bits e de Vulkan. Esta versão ainda não foi experimentada num telemóvel verdadeiro."])}</p>`] },
+      <p><a href="#cover">${t(["Close the book", "Fechar o livro"])}</a></p>`] },
 ];
 
 const book = document.getElementById("book");
