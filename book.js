@@ -38,8 +38,9 @@ const picture = (id, alt, how = "") => `<img src="img/${id}.jpg" alt="${words(al
 const face = who => `<a href="#${who.id}" style="--tint:${who.tint}">${picture(who.veiled ? who.id : "face_" + who.id, "")}${who.name}</a>`;
 const faces = (group, small = "") => `<h3>${t(GROUPS[group])}</h3><div class="faces ${small}">${LORE.filter(who => who.group === group).map(face).join("")}</div>`;
 
-const shore = ([id, map, text]) => `<section class="shore"><h3>${t(REGIONS[id])}</h3>${picture(map, "")}<p>${t(text)}</p>
-  <p>${LORE.filter(who => who.home === id && who.group !== "forces").map(who => `<a href="#${who.id}">${who.name}</a>`).join(", ")}</p></section>`;
+const shore = ([id, map, text]) => `<h2>${t(REGIONS[id])}</h2>${picture(map, "", 'class="view"')}<p>${t(text)}</p>
+  <div class="faces small">${LORE.filter(who => who.home === id && who.group !== "forces").map(face).join("")}</div>`;
+const opening = home => ["ember", "quay"].includes(home) ? "island" : "heights";
 
 const chapter = (id, title) => `<li><a href="#${id}" data-page="${PAGES.findIndex(page => page.id === id)}"><span>${title}</span></a></li>`;
 const first = group => LORE.find(who => who.group === group).id;
@@ -68,13 +69,12 @@ const PAGES = [
     r: () => ["", faces("people", "small") + faces("between", "small") + faces("forces", "small")] },
   ...LORE.map(who => ({ id: who.id, title: () => who.name, tint: who.tint, group: who.group,
     l: () => ["art", picture(who.id, who.veiled ? "" : who.name, 'class="glued"')],
-    r: () => ["", `<h2>${who.name}</h2><p class="kind">${t(who.kind)}${who.home ? ` · <a href="#${who.home === "court" ? "story" : "island"}">${t(REGIONS[who.home])}</a>` : ""}</p>
+    r: () => ["", `<h2>${who.name}</h2><p class="kind">${t(who.kind)}${who.home ? ` · <a href="#${who.home === "court" ? "story" : opening(who.home)}">${t(REGIONS[who.home])}</a>` : ""}</p>
       ${who.quote ? `<blockquote>${t(["“", "“"])}${words(t(who.quote))}”${who.by ? `<cite>${who.by}</cite>` : ""}</blockquote>` : ""}
       ${t(who.text).split("\n").map(line => `<p>${words(line)}</p>`).join("")}
       ${who.spells ? `<ul class="spells">${who.spells.map(spell => `<li>${t(spell)}</li>`).join("")}</ul>` : ""}`] })),
-  { id: "island", title: () => t(UI.island),
-    l: () => ["", `<h2>${t(UI.island)}</h2>${SHORES.slice(0, 2).map(shore).join("")}`],
-    r: () => ["", SHORES.slice(2).map(shore).join("")] },
+  { id: "island", title: () => t(UI.island), l: () => ["", shore(SHORES[0])], r: () => ["", shore(SHORES[1])] },
+  { id: "heights", group: "island", title: () => `${t(REGIONS.bells)}, ${t(REGIONS.briar)}`, l: () => ["", shore(SHORES[2])], r: () => ["", shore(SHORES[3])] },
   { id: "download", title: () => t(UI.download),
     l: () => ["", `<h2>${t(UI.download)}</h2><p>${t(["Choose Cael, Néria, Íria or Siro, and take their book to the island.", "Escolhe Cael, Néria, Íria ou Siro, e leva o seu livro para a ilha."])}</p>
       <p><a class="open" href="play/">${t(["Play in the browser", "Jogar no browser"])}</a></p>
