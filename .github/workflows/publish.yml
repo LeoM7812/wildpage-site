@@ -21,7 +21,7 @@ jobs:
       - run: |
           curl -fsSL --retry 3 -o /tmp/web.zip "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Wildpage-web.zip"
           mkdir site
-          cp -r index.html style.css book.js lore.js icon.svg img site/
+          cp -r index.html privacy.html style.css book.js lore.js icon.svg img site/
           unzip -q /tmp/web.zip -d site/play
           test -s site/play/index.pck.gz
       - uses: actions/upload-pages-artifact@v3
